@@ -44,6 +44,7 @@ jobs:
           [ -s dist/ipv4.txt ]
           [ -s dist/cidr.txt ]
           [ -s dist/cidr6.txt ]
+          wc -l dist/*.txt
 
           cat <<'EOF' > wrangler.jsonc
           {
@@ -64,7 +65,7 @@ jobs:
 
       - name: Push to data branch
         run: |
-          [ "$(date +%d)" = "01" ] || exit 0
+          [[ $GITHUB_EVENT_NAME = workflow_dispatch || $(date +%d) = 01 ]] || exit 0
           cd dist
           git init -b data
           git config user.name "github-actions[bot]"
